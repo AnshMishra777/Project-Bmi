@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI calculator</title>
+</head>
+<style>
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    html,body{
+        height: 100vh;
+        width: 100vw;
+    }
+    .container{
+        height: 100%;
+        width: 100%;
+        background-color: rgba(104, 105, 105, 0.409);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .body{
+        height: 400px;
+        width: 300px;
+        background-color: rgba(182, 31, 31, 0.829);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        border: 2px solid black;
+        border-radius: 5px;
+        gap: 40px;
+
+    }
+    #calc{
+        border-radius: 5px;
+        border: 2px solid black;
+        padding: 2px;
+    }
+    .screen{
+        height: 50px;
+        width: 270px;
+        background-color: black;
+        margin-top: -0px;
+        border-radius: 8px;
+        color: white;
+        padding: 5px;
+    }
+    .buttons{
+       margin-left: 20px;
+       margin-bottom: -20px;
+    }
+    #one {
+        margin-bottom: 30px;
+        margin-right: 10px;
+        border: 2px solid black;
+        border-radius: 5px;
+    }
+    #two{
+        margin-right: 10px;
+        border: 2px solid black;
+        border-radius: 5px;
+    }
+    .part3{
+       display: flex;
+       flex-direction: column;
+       gap: 10px;
+       margin-bottom: 20px;
+    }
+</style>
+<body>
+    <div class="container">
+        <div class="body">
+            <div class="screen"></div>
+             <div class="buttons">
+                     <input type="number"  placeholder="Height in cm" id="one"><span>Height in cm</span>
+                     <input type="number"  placeholder="Weight in kg"  id="two"><span>Weight in Kg</span>
+                </div>
+                <button id="calc">Calculate</button>
+                <div class="part3">
+                <h2>BMI Weight Guide</h2>
+                <p>Under Weight = Less than 18.6</p>
+                <p>Normal Range = 18.6 and 24.9</p>
+                <p>Overweight = Greater than 24.9</p>
+                </div>
+        </div>
+    </div>
+    <script>
+        const button = document.querySelector('#calc');
+        const screenbox=document.querySelector('.screen')
+        const heightbox=document.querySelector('#one')
+        const weightbox=document.querySelector('#two')
+      button.addEventListener('click',function(event){
+        screenbox.innerHTML="";
+         screenbox.style.color="white"
+        const height= Number(heightbox.value);
+        const weight=Number(weightbox.value);
+        if(!height|| height<=0){
+             screenbox.style.color="white"
+            screenbox.textContent='Please enter a valid height'
+            return;
+        }
+        if (weight <= 0 || !weight) {
+        screenbox.textContent = "Please enter a valid weight";
+        return;
+        }
+        const BMI=weight / ((height / 100) ** 2);
+        if(BMI<18.6){
+            screenbox.textContent="Patarka madharchod"
+        }
+        if(BMI>=18.6 && BMI<=24.9){
+            screenbox.textContent="Fit hai tuu sher "
+        }
+        if(BMI>24.9){
+            screenbox.textContent="Mota bhais sala  kaam khaya kar"
+        }
+    });
+    </script>
+</body>
+</html>
